@@ -930,6 +930,10 @@ html:not(.js) .dl-toggle { display: none; }
 .biz-table tbody th { font-weight: 600; }
 .biz-price td { text-align: center; }
 .biz-price thead th:not(:first-child) { text-align: center; color: var(--ink); font-size: 15px; }
+/* 가격표는 칸이 여섯이라 좁은 화면에서 숫자가 중간에 끊기지 않게 — 옆으로 밀어 본다, 첫 칸은 남겨 둔다 (할 일 #113) */
+.biz-price td, .biz-price thead th { white-space: nowrap; }
+.biz-price tbody th { min-width: 132px; }
+@media (max-width: 720px) { .biz-price tbody th, .biz-price thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); } }
 .biz-needs { margin: 14px 0 0; display: grid; gap: 10px; }
 .biz-needs div { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .biz-needs dt { font-weight: 600; }
