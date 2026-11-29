@@ -17,6 +17,8 @@
   --accent-soft: #e3edff;
   --on-accent-soft: #123a7a;
   --ok: #1d9a57;
+  --err-soft: #fdecec;
+  --on-err-soft: #8a1c1c;
   --glow-1: rgba(34, 93, 199, 0.16);
   --glow-2: rgba(124, 92, 230, 0.12);
   --hero-glow-1: rgba(34, 93, 199, 0.26);
@@ -115,6 +117,10 @@
     --accent-soft: #1b3f78;
     --on-accent-soft: #d9e5ff;
     --ok: #3fcf82;
+  --err-soft: #3a1d20;
+  --on-err-soft: #ffb4b0;
+    --err-soft: #3a1d20;
+    --on-err-soft: #ffb4b0;
     --glow-1: rgba(173, 200, 255, 0.12);
     --glow-2: rgba(170, 140, 255, 0.09);
     --hero-glow-1: rgba(120, 160, 255, 0.2);
@@ -970,11 +976,36 @@ html:not(.js) .dl-toggle { display: none; }
 .biz-trial b { font-weight: 700; }
 .biz-contact p { margin-top: 12px; }
 .biz-contact .btn { margin-top: 6px; }
+/* 견적·시범 문의 양식 (할 일 #39) — 보낸 뒤 서버가 #inquiry-sent·#inquiry-error로 돌려보낸다 */
+.biz-form { margin-top: 20px; display: grid; gap: 16px; }
+.biz-kind { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.biz-kind legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.biz-kind label, .biz-consent { display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.biz-kind input, .biz-consent input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.biz-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.biz-field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.biz-field-wide { grid-column: 1 / -1; }
+.biz-field input, .biz-field textarea {
+  font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; width: 100%; min-width: 0;
+}
+.biz-field textarea { resize: vertical; min-height: 120px; }
+.biz-field input:focus-visible, .biz-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.biz-consent-detail { margin-top: -8px; font-size: 13px; }
+.biz-form .btn { justify-self: start; }
+.biz-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.biz-alert { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 600; scroll-margin-top: 96px; }
+.biz-alert:target { display: block; }
+/* 받은 뒤에는 양식을 숨겨 알림만 (두 번 보내지 않게) */
+#inquiry-sent:target ~ .biz-form { display: none; }
+.biz-alert-ok { background: var(--accent-soft); color: var(--on-accent-soft); }
+.biz-alert-err { background: var(--err-soft); color: var(--on-err-soft); }
 .biz-faq { margin-top: 20px; }
 .biz-faq .qa { background: var(--surface-2); border-color: transparent; }
 .plans-biz { margin-top: 10px; text-align: center; }
 @media (max-width: 760px) {
   .biz-block { padding: 24px 18px; }
+  .biz-fields { grid-template-columns: 1fr; }
   .biz-jobs, .biz-grid { grid-template-columns: minmax(0, 1fr); }
   .biz-needs div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .biz-table { font-size: 14px; }

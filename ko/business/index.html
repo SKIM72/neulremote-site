@@ -30,7 +30,7 @@
 <link rel="icon" href="../../assets/favicon.png?v=a32d083a">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=506800da">
 <link rel="stylesheet" href="../../assets/fonts/kr/fonts.css?v=d077108d">
-<link rel="stylesheet" href="../../assets/site.css?v=f172a045">
+<link rel="stylesheet" href="../../assets/site.css?v=39484e78">
 <script>var d=document.documentElement;d.classList.add("js");try{var m=localStorage.getItem("neulremote.site.theme");if(m==="light"||m==="dark")d.setAttribute("data-theme",m)}catch(e){}</script>
 <script src="../../assets/site.js?v=40ebedc5" defer></script>
 </head>
@@ -106,7 +106,29 @@
   <section class="biz-block biz-contact" id="contact">
     <h2>견적·시범 문의</h2>
     <p>회사 이름과 담당자, 지점 수, 기기 대수와 종류(폰·태블릿·기종), 필요한 기능, 원하는 시작 시기를 적어 주세요.</p>
-    <p><a class="btn btn-primary btn-lg" href="mailto:support@neulremote.com?subject=%5B%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20NeulRemote">support@neulremote.com</a></p>
+    <p id="inquiry-sent" class="biz-alert biz-alert-ok" role="status">문의를 받았습니다. 1영업일 안에 적어 주신 이메일로 답장드립니다.</p>
+    <p id="inquiry-error" class="biz-alert biz-alert-err" role="alert">문의를 보내지 못했습니다. 입력한 내용을 확인하시거나 메일로 보내 주세요.</p>
+    <form class="biz-form" method="post" action="https://app.neulremote.com/api/business/inquiry" accept-charset="utf-8">
+      <input type="hidden" name="lang" value="ko">
+      <fieldset class="biz-kind">
+        <legend>문의 종류</legend>
+        <label><input type="radio" name="kind" value="quote" checked> 견적</label>
+        <label><input type="radio" name="kind" value="trial"> 2주 무료 시범 (5대까지)</label>
+      </fieldset>
+      <div class="biz-fields">
+        <label class="biz-field"><span>회사 이름</span><input name="company" required maxlength="100" autocomplete="organization"></label>
+        <label class="biz-field"><span>담당자 이름</span><input name="name" required maxlength="50" autocomplete="name"></label>
+        <label class="biz-field"><span>이메일</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label class="biz-field"><span>전화 (선택)</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label class="biz-field"><span>기기 대수 (대략)</span><input name="devices" maxlength="20" inputmode="numeric"></label>
+      </div>
+      <label class="biz-field biz-field-wide"><span>내용</span><textarea name="message" rows="5" maxlength="3000" placeholder="지점 수, 기기 종류(폰·태블릿·기종), 필요한 기능, 원하는 시작 시기"></textarea></label>
+      <div class="biz-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="biz-consent"><input type="checkbox" name="consent" value="yes" required> <span>개인정보 수집·이용에 동의합니다 (필수)</span></label>
+      <p class="biz-muted biz-consent-detail">수집 항목: 회사 이름, 담당자 이름, 이메일, 전화(적은 경우), 기기 대수, 내용. 목적: 문의 답변과 견적·시범 안내. 보관: 문의한 날부터 1년 뒤 지웁니다. 동의하지 않으셔도 메일로 문의하실 수 있습니다.</p>
+      <button class="btn btn-primary btn-lg" type="submit">문의 보내기</button>
+    </form>
+    <p class="biz-muted">메일로 보내셔도 됩니다: <a href="mailto:support@neulremote.com?subject=%5B%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20NeulRemote">support@neulremote.com</a></p>
     <p class="biz-muted">평일 10:00–18:00, 1영업일 안에 답합니다. 자세한 소개서(PDF)는 문의하시면 보내 드립니다.</p>
   </section>
   <section class="biz-block">

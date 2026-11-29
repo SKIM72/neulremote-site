@@ -30,7 +30,7 @@
 <link rel="icon" href="../../assets/favicon.png?v=a32d083a">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=506800da">
 <link rel="stylesheet" href="../../assets/fonts/kr/fonts.css?v=d077108d">
-<link rel="stylesheet" href="../../assets/site.css?v=f172a045">
+<link rel="stylesheet" href="../../assets/site.css?v=39484e78">
 <script>var d=document.documentElement;d.classList.add("js");try{var m=localStorage.getItem("neulremote.site.theme");if(m==="light"||m==="dark")d.setAttribute("data-theme",m)}catch(e){}</script>
 <script src="../../assets/site.js?v=40ebedc5" defer></script>
 </head>
@@ -106,7 +106,29 @@
   <section class="biz-block biz-contact" id="contact">
     <h2>Ask for a quote or trial</h2>
     <p>Please include your company name and contact person, number of stores, number and kind of devices (phones, tablets, models), the features you need and when you would like to start.</p>
-    <p><a class="btn btn-primary btn-lg" href="mailto:support@neulremote.com?subject=%5BBusiness%5D%20NeulRemote">support@neulremote.com</a></p>
+    <p id="inquiry-sent" class="biz-alert biz-alert-ok" role="status">Thank you — we received your inquiry and will reply to your email within one business day.</p>
+    <p id="inquiry-error" class="biz-alert biz-alert-err" role="alert">Your inquiry wasn't sent. Please check what you entered, or email us instead.</p>
+    <form class="biz-form" method="post" action="https://app.neulremote.com/api/business/inquiry" accept-charset="utf-8">
+      <input type="hidden" name="lang" value="en">
+      <fieldset class="biz-kind">
+        <legend>What would you like?</legend>
+        <label><input type="radio" name="kind" value="quote" checked> A quote</label>
+        <label><input type="radio" name="kind" value="trial"> The free 2-week trial (up to 5 devices)</label>
+      </fieldset>
+      <div class="biz-fields">
+        <label class="biz-field"><span>Company</span><input name="company" required maxlength="100" autocomplete="organization"></label>
+        <label class="biz-field"><span>Your name</span><input name="name" required maxlength="50" autocomplete="name"></label>
+        <label class="biz-field"><span>Email</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label class="biz-field"><span>Phone (optional)</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label class="biz-field"><span>Number of devices (roughly)</span><input name="devices" maxlength="20" inputmode="numeric"></label>
+      </div>
+      <label class="biz-field biz-field-wide"><span>Details</span><textarea name="message" rows="5" maxlength="3000" placeholder="Number of stores, kind of devices (phones, tablets, models), the features you need and when you would like to start"></textarea></label>
+      <div class="biz-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="biz-consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree to the collection and use of my personal information (required)</span></label>
+      <p class="biz-muted biz-consent-detail">Collected: company, name, email, phone (if given), number of devices and your message. Purpose: replying to your inquiry and sending a quote or trial details. Kept for 1 year from the inquiry, then deleted. If you don't agree, you can still email us instead.</p>
+      <button class="btn btn-primary btn-lg" type="submit">Send inquiry</button>
+    </form>
+    <p class="biz-muted">Or email us: <a href="mailto:support@neulremote.com?subject=%5BBusiness%5D%20NeulRemote">support@neulremote.com</a></p>
     <p class="biz-muted">We reply within one business day (weekdays 10:00–18:00, Korea time). Ask and we will send you the full brochure (PDF).</p>
   </section>
   <section class="biz-block">

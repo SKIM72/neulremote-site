@@ -30,7 +30,7 @@
 <link rel="icon" href="../../assets/favicon.png?v=a32d083a">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=506800da">
 <link rel="stylesheet" href="../../assets/fonts/jp/fonts.css?v=04bda62d">
-<link rel="stylesheet" href="../../assets/site.css?v=f172a045">
+<link rel="stylesheet" href="../../assets/site.css?v=39484e78">
 <script>var d=document.documentElement;d.classList.add("js");try{var m=localStorage.getItem("neulremote.site.theme");if(m==="light"||m==="dark")d.setAttribute("data-theme",m)}catch(e){}</script>
 <script src="../../assets/site.js?v=40ebedc5" defer></script>
 </head>
@@ -106,7 +106,29 @@
   <section class="biz-block biz-contact" id="contact">
     <h2>見積もり・トライアルのご相談</h2>
     <p>会社名とご担当者、店舗数、端末の台数と種類（スマホ・タブレット・機種）、必要な機能、開始希望時期をお書きください。</p>
-    <p><a class="btn btn-primary btn-lg" href="mailto:support@neulremote.com?subject=%5B%E6%B3%95%E4%BA%BA%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%5D%20NeulRemote">support@neulremote.com</a></p>
+    <p id="inquiry-sent" class="biz-alert biz-alert-ok" role="status">お問い合わせを受け付けました。1営業日以内にご記入のメールアドレスへお返事します。</p>
+    <p id="inquiry-error" class="biz-alert biz-alert-err" role="alert">送信できませんでした。入力内容をご確認いただくか、メールでお送りください。</p>
+    <form class="biz-form" method="post" action="https://app.neulremote.com/api/business/inquiry" accept-charset="utf-8">
+      <input type="hidden" name="lang" value="ja">
+      <fieldset class="biz-kind">
+        <legend>ご相談の種類</legend>
+        <label><input type="radio" name="kind" value="quote" checked> お見積もり</label>
+        <label><input type="radio" name="kind" value="trial"> 2週間の無料トライアル（5台まで）</label>
+      </fieldset>
+      <div class="biz-fields">
+        <label class="biz-field"><span>会社名</span><input name="company" required maxlength="100" autocomplete="organization"></label>
+        <label class="biz-field"><span>ご担当者名</span><input name="name" required maxlength="50" autocomplete="name"></label>
+        <label class="biz-field"><span>メールアドレス</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label class="biz-field"><span>電話番号（任意）</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label class="biz-field"><span>端末の台数（おおよそ）</span><input name="devices" maxlength="20" inputmode="numeric"></label>
+      </div>
+      <label class="biz-field biz-field-wide"><span>内容</span><textarea name="message" rows="5" maxlength="3000" placeholder="店舗数、端末の種類（スマホ・タブレット・機種）、必要な機能、開始希望時期"></textarea></label>
+      <div class="biz-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="biz-consent"><input type="checkbox" name="consent" value="yes" required> <span>個人情報の収集・利用に同意します（必須）</span></label>
+      <p class="biz-muted biz-consent-detail">収集する項目：会社名、ご担当者名、メールアドレス、電話番号（ご記入の場合）、端末の台数、内容。目的：お問い合わせへの回答と見積もり・トライアルのご案内。保管：お問い合わせ日から1年後に削除します。同意されない場合もメールでお問い合わせいただけます。</p>
+      <button class="btn btn-primary btn-lg" type="submit">送信する</button>
+    </form>
+    <p class="biz-muted">メールでも受け付けています： <a href="mailto:support@neulremote.com?subject=%5B%E6%B3%95%E4%BA%BA%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%5D%20NeulRemote">support@neulremote.com</a></p>
     <p class="biz-muted">1営業日以内にお返事します（平日10:00–18:00、韓国時間）。詳しい資料（PDF）はお問い合わせいただければお送りします。</p>
   </section>
   <section class="biz-block">
