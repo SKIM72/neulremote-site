@@ -30,7 +30,7 @@
 <link rel="icon" href="../../assets/favicon.png?v=a32d083a">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=506800da">
 <link rel="stylesheet" href="../../assets/fonts/jp/fonts.css?v=04bda62d">
-<link rel="stylesheet" href="../../assets/site.css?v=c8178e59">
+<link rel="stylesheet" href="../../assets/site.css?v=f172a045">
 <script>var d=document.documentElement;d.classList.add("js");try{var m=localStorage.getItem("neulremote.site.theme");if(m==="light"||m==="dark")d.setAttribute("data-theme",m)}catch(e){}</script>
 <script src="../../assets/site.js?v=40ebedc5" defer></script>
 </head>
@@ -71,6 +71,7 @@
 <section><h2>アカウントの保護</h2><ul><li>はじめての端末でメールアドレスとパスワードでログインすると、アカウントのメールに送った 6 桁のコードをもう一度確認します。</li><li>パスワードを変えると、他の端末のログインはすべて解除されます。</li><li>Google でログインすると、Google アカウントの 2 段階認証がそのまま適用されます。Google ログインの連携や解除はアカウントのメールでお知らせします。</li><li>NeulRemote がメールや電話でパスワードや確認コードを尋ねることはありません。</li></ul></section>
 <section><h2>サーバーの運用</h2><ul><li>すべての通信は HTTPS、パスワードは一方向ハッシュだけを保存、サーバーはファイアウォールの内側で鍵だけで管理し、バックアップは 30 日後に自動で削除します。</li></ul></section>
 <section><h2>セキュリティの問題を知らせる</h2><ul><li>問題を見つけたら <a href="mailto:support@neulremote.com">support@neulremote.com</a> までお知らせください。</li></ul></section>
+  <section id="audits"><h2>セキュリティ点検の履歴</h2><ul><li><b>2026-11-28 · 第1回全体点検</b> — サーバー中継の権限、端末・グループへのアクセス、ログイン保護、スマホが自ら守る部分、PCアプリ、Webアプリ、外部ライブラリ（既知の脆弱性なし）。見つかった改善点は重要なものから修正しています。</li><li><b>2026-11-26 · 簡易自動点検</b> — ログイン回数の制限、権限を取り消したときのログイン切断、組織の権限、同じWi‑Fiのペアリング。見つかった問題は修正しました。</li><li><b>リリースごと</b> — リリース前に変更したコードのセキュリティ確認と外部ライブラリの既知の脆弱性チェックを行い、別のAIがもう一度確認します。</li><li><b>四半期ごと</b> — アカウント乗っ取り → 接続の傍受 → 許可のない操作 → サーバー権限の昇格の順に全体を点検し、結果をここに追加します。</li></ul></section>
   <section id="report"><h2>セキュリティの問題の報告</h2><ul><li>NeulRemoteでセキュリティの問題を見つけたら、件名に[セキュリティ]と付けて <a href="mailto:support@neulremote.com?subject=%5B%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%5D">support@neulremote.com</a> へお知らせください。</li><li>再現手順と、該当するアプリ・バージョン（Androidアプリ・Web・PCアプリ・サーバー）を書いていただくと早く確認できます。修正前の公開はお控えください。確認できたら修正してお知らせします。</li><li>機械可読の連絡先: <a href="/.well-known/security.txt">/.well-known/security.txt</a></li></ul></section>
 </main>
 <footer class="foot">
