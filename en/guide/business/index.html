@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business and organization admin guide — NeulRemote</title>
-<meta name="description" content="Create an organization, register devices, invite members, set access policies and read the connection history">
+<meta name="description" content="Create an organization, register devices, invite members, set access policies, read the connection history, and get device alerts and a monthly report">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F141C" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Business and organization admin guide — NeulRemote">
-<meta property="og:description" content="Create an organization, register devices, invite members, set access policies and read the connection history">
+<meta property="og:description" content="Create an organization, register devices, invite members, set access policies, read the connection history, and get device alerts and a monthly report">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NeulRemote">
 <meta property="og:locale" content="en_US">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="NeulRemote — controlling an Android phone from another phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Business and organization admin guide — NeulRemote">
-<meta name="twitter:description" content="Create an organization, register devices, invite members, set access policies and read the connection history">
+<meta name="twitter:description" content="Create an organization, register devices, invite members, set access policies, read the connection history, and get device alerts and a monthly report">
 <meta name="twitter:image" content="https://neulremote.com/assets/og/og-en.png?v=34f7da0d">
 <link rel="alternate" hreflang="en" href="https://neulremote.com/en/guide/business/">
 <link rel="alternate" hreflang="ko" href="https://neulremote.com/ko/guide/business/">
@@ -92,6 +92,13 @@
 <section class="g-section"><h2 class="reveal">6. Day to day — device status, app updates, connection history</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">The <b>Devices</b> screen shows on or off, last seen, battery and things that need attention (such as a permission turned off). Choose a group at the top to see one store.</div></li>
 <li class="g-step reveal"><div class="g-text">Devices with a newer app show <b>New version</b>. Update them all at once with the <b>Update (number)</b> button (only the chosen group, if one is chosen), or turn on <b>Update automatically at night</b> in the device details to install between 2 and 5 a.m. when nobody is connected. Installing without the confirmation prompt needs Shizuku or root on the device; other devices are updated from the remote screen.</div></li>
 <li class="g-step reveal"><div class="g-text"><b>Profile</b> → <b>Organization</b> → <b>Connection history</b> shows who connected to which device and when, for how long, and failed connections. <b>Download CSV</b> adds why a connection was blocked (such as outside access hours), the app and the network, and opens in Excel (latest 5,000 lines). Screen contents are never stored, and the history is deleted after 90 days.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-5-log-en.jpg?v=e2a481f9" alt="" loading="lazy"></figure></li></ol></section>
+<section class="g-section"><h2 class="reveal">7. Alerts, connection reasons and the monthly report</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">In <b>Profile</b> → <b>Organization</b> → <b>Device alerts</b>, choose what admins are told when an organization device has a problem. Everything is on from the moment you create the organization.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-6-alerts-en.jpg?v=4f8c4334" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text"><b>Disconnected</b>: the device was turned off or lost its network and hasn't come back within the time set in <b>Disconnected for</b> (10 minutes, 30 minutes, 1 hour, 4 hours or a day). Someone turning off remote standby isn't reported. <b>Low battery</b>: 15% or less and not charging. <b>Remote control blocked</b>: the accessibility service is off, or the device restarted and hasn't been unlocked yet.</div></li>
+<li class="g-step reveal"><div class="g-text">Under <b>How to receive</b>, choose <b>App notification</b> (the NeulRemote app an admin is signed in to) and <b>Email</b> (up to 20 an hour per organization), and pick the <b>Admins who receive</b> them. Each problem is reported once. If it clears (the device comes back, charges or is fixed) and happens again, you're told again.</div></li>
+<li class="g-step reveal"><div class="g-text">Set <b>Connection reason</b> to <b>Optional</b> or <b>Required</b>, and anyone connecting to an organization device, admins included, is asked for a one-line reason (for example, checking the receipt printer). The reason is kept in the <b>Connection history</b> and the CSV, and recent reasons can be picked again with a tap.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-7-purpose-en.jpg?v=470fb45b" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text">Right now the web app in a PC browser asks for the reason. The desktop, iPhone and iPad apps ask from their next version, and the Android app from the version after that. With <b>Required</b>, older apps that can't ask can't connect to organization devices and show an update message, so turn it on once everyone has the new versions.</div></li>
+<li class="g-step reveal"><div class="g-text">The <b>Monthly report</b> shows a month of connections, connected time, people and failed connections by device and by person, and picks out <b>Devices to check</b> (three or more failed connections, or not connected for over 7 days). Choose a <b>Month</b> to see any of the last three months or this month so far.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-8-report-en.jpg?v=e745cc49" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text">With <b>Email on the 1st of each month</b> on, last month's report goes to the admins who receive device alerts after 9:00 on the 1st (Korea time). <b>Email it to me</b> sends one right away.</div></li></ol></section>
 <section class="g-section"><h2 class="reveal">When people or devices change</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">Someone leaves or a contractor's work ends: in <b>Member</b>, choose the person and <b>Remove from organization</b>. Their current connection ends at once, and they need a new invitation to come back. Past connection history stays.</div></li>
 <li class="g-step reveal"><div class="g-text">Cancel an invitation that hasn't been accepted with <b>Cancel invitation</b> under Pending invitations in the <b>Member</b> window. Sending a new invitation to the same address makes the old link unusable.</div></li>
 <li class="g-step reveal"><div class="g-text">To take a device out, choose <b>Unregister</b> in its details. Register it again to use it again.</div></li>

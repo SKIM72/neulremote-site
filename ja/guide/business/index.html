@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>法人・組織の管理者ガイド — NeulRemote</title>
-<meta name="description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴">
+<meta name="description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴・異常通知・月次レポート">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F141C" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="法人・組織の管理者ガイド — NeulRemote">
-<meta property="og:description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴">
+<meta property="og:description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴・異常通知・月次レポート">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NeulRemote">
 <meta property="og:locale" content="ja_JP">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="NeulRemote — 別のスマホからAndroidを遠隔操作している画面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="法人・組織の管理者ガイド — NeulRemote">
-<meta name="twitter:description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴">
+<meta name="twitter:description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴・異常通知・月次レポート">
 <meta name="twitter:image" content="https://neulremote.com/assets/og/og-ja.png?v=118868ce">
 <link rel="alternate" hreflang="en" href="https://neulremote.com/en/guide/business/">
 <link rel="alternate" hreflang="ko" href="https://neulremote.com/ko/guide/business/">
@@ -92,6 +92,13 @@
 <section class="g-section"><h2 class="reveal">6. 運用 — 端末の状態・アプリのアップデート・接続履歴</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text"><b>デバイス</b> 画面で、オン・オフ、最後の接続、バッテリー、確認が必要なこと（権限がオフなど）を見ます。上のグループを押すと店舗ごとに絞り込めます。</div></li>
 <li class="g-step reveal"><div class="g-text">新しいアプリがある端末には <b>新しいバージョン</b> と表示されます。<b>アップデート（台数）</b> ボタンでまとめて（グループを選べばそのグループだけ）、または端末の詳細の <b>夜間に自動アップデート</b> で、夜2〜5時の接続がないときに自動で入れます。確認画面なしで入れるには端末に Shizuku か root が必要で、ない端末はリモート画面から入れます。</div></li>
 <li class="g-step reveal"><div class="g-text"><b>プロフィール</b> → <b>組織</b> → <b>接続履歴</b> で、誰がいつどの端末に接続したか、接続した時間と失敗を見ます。<b>CSV をダウンロード</b> すると、止められた理由（接続時間外など）・使ったアプリ・ネットワークまで Excel で見られます（最新 5,000 行）。画面の内容は残さず、履歴は90日を過ぎると削除します。</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-5-log-ja.jpg?v=b1ba0c3f" alt="" loading="lazy"></figure></li></ol></section>
+<section class="g-section"><h2 class="reveal">7. 異常通知・接続理由・月次レポート</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text"><b>プロフィール</b> → <b>組織</b> → <b>端末の異常通知</b> で、組織の端末に問題が起きたときに管理者へ知らせる内容を決めます。組織を作った時点ですべてオンです。</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-6-alerts-ja.jpg?v=f1efa539" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text"><b>接続切れ</b>: 端末の電源が切れたりネットワークが切れたりして、<b>切れてから</b> 決めた時間（10分・30分・1時間・4時間・1日）を過ぎても戻らないとき。人がリモート待機をオフにした場合は知らせません。<b>バッテリー不足</b>: 15% 以下で充電していないとき。<b>リモート操作ができない</b>: ユーザー補助サービスがオフになったとき、または再起動後にまだロックが解除されていないとき。</div></li>
+<li class="g-step reveal"><div class="g-text"><b>受け取り方法</b> は <b>アプリ通知</b>（管理者がログインしている NeulRemote アプリ）と <b>メール</b>（組織ごとに1時間20通まで）から選び、<b>受け取る管理者</b> は管理者の中から選びます。同じ問題は一度だけ知らせ、端末が戻る・充電する・問題が解消したあとにまた起きると、もう一度知らせます。</div></li>
+<li class="g-step reveal"><div class="g-text"><b>接続理由</b> を <b>任意</b> か <b>必須</b> にすると、組織の端末に接続するときに理由を1行（例: レシートプリンターの点検）入力する画面が出ます。管理者も同じです。理由は <b>接続履歴</b> と CSV に一緒に残り、最近使った理由はタップして選び直せます。</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-7-purpose-ja.jpg?v=533adabd" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text">いま理由を聞くのは PC ブラウザーの Web アプリです。PC アプリ・iPhone・iPad アプリは次のバージョンから、Android アプリはその次のバージョンから聞きます。<b>必須</b> にすると、理由を聞けない古いアプリでは組織の端末に接続できず、アップデートの案内が出ます。全員が新しいバージョンを使うようになってからオンにしてください。</div></li>
+<li class="g-step reveal"><div class="g-text"><b>月次レポート</b> は、1か月の接続回数・接続時間・接続した人・接続の失敗を端末別・人別に表示し、<b>確認したい端末</b>（接続の失敗が3回以上、または7日を超えて接続されていない端末）を挙げます。<b>月</b> を選ぶと、過去3か月と今月（現在まで）を見られます。</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-8-report-ja.jpg?v=fb034bdb" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text"><b>毎月1日にメールで受け取る</b> をオンにすると、毎月1日の午前9時（韓国時間）を過ぎてから、先月のレポートを異常通知の受け取る管理者に送ります。<b>自分のメールに送る</b> ですぐに受け取ることもできます。</div></li></ol></section>
 <section class="g-section"><h2 class="reveal">人や端末が変わるとき</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">退職者・契約の終わった業者：<b>メンバー</b> でその人を選び <b>組織から外す</b>。今の接続もすぐ切れ、戻るには新しい招待が必要です。過去の接続履歴は残ります。</div></li>
 <li class="g-step reveal"><div class="g-text">まだ受け取られていない招待は、<b>メンバー</b> 画面の保留中の招待で <b>招待を取り消す</b> を押します。同じアドレスに新しい招待を送ると、前のリンクは使えなくなります。</div></li>
 <li class="g-step reveal"><div class="g-text">端末を外すには、端末の詳細で <b>登録を解除</b> します。また使うときはもう一度登録します。</div></li>
