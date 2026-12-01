@@ -211,17 +211,15 @@ button { font: inherit; }
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.2s ease;
 }
 :lang(ja) .btn { font-family: var(--font-ja); }
-.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:hover { text-decoration: none; }
 .btn:active { transform: scale(0.97); }
+/* 단추는 앱과 같은 채운 알약 그대로. 마우스를 올리면 빛이 지나가고 떠오르며 빛나던 것은 뺐다 — AI가 만든 페이지의 흔한 꾸밈 (할 일 #227 ③) */
 .btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { box-shadow: 0 10px 24px -6px var(--accent-glow); }
-/* 지나가는 빛 */
-.btn-primary::after {
-  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
-  background: linear-gradient(110deg, transparent 30%, var(--shine) 50%, transparent 70%);
-  transition: transform 0.7s var(--ease);
-}
-.btn-primary:hover::after { transform: translateX(120%); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+.btn-tonal:hover { background: color-mix(in srgb, var(--accent-soft) 85%, var(--accent)); }
+/* 단추·배지·시연 그림은 끌거나 글자를 고르지 않게 (할 일 #227 ②) — 본문 글은 고르고 복사할 수 있게 둔다 */
+.btn, .store-badge, .hero-art, .vd-app, .eyebrow { -webkit-user-select: none; user-select: none; }
+img { -webkit-user-drag: none; }
 .btn-tonal { background: var(--accent-soft); color: var(--on-accent-soft); }
 .btn-outline { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .btn-lg { min-height: 54px; padding: 0 30px; font-size: 16px; }
@@ -463,8 +461,10 @@ html:not(.js) .vd-remote, html:not(.js) .vp-page:not(.vp-home), html:not(.js) .v
 .demo.is-connected .vd-list { opacity: 0; visibility: hidden; transform: scale(0.95); }
 .demo.is-connected .vd-remote { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .demo:not(.is-connected) .vd-list { transition-delay: 0s; }
-.vd-brand { padding-top: 3cqi; font-size: 4.4cqi; font-weight: 700; }
-.vd-brand .wordmark { display: block; height: 3.3cqi; width: auto; }
+/* 앱처럼 아이콘 + 글자 로고 (할 일 #220): 3.3cqi(폰 그림 300px에서 10px)는 가는 획이 흐려져 끊겨 보였다 → 조금 크게 */
+.vd-brand { display: flex; align-items: center; gap: 2.2cqi; padding-top: 3cqi; font-size: 4.4cqi; font-weight: 700; }
+.vd-brand img { width: 6.4cqi; height: 6.4cqi; border-radius: 1.6cqi; }
+.vd-brand .wordmark { display: block; height: 4.2cqi; width: auto; }
 .vd-app .vd-h { margin: 8cqi 0 4.5cqi; font-size: 7cqi; font-weight: 700; }
 .vd-rows { border-radius: 5.5cqi; background: var(--vd-card); }
 .vd-row { display: flex; align-items: center; gap: 3.4cqi; padding: 4.4cqi 4cqi; }
@@ -801,10 +801,11 @@ button.vp-item { cursor: pointer; }
 /* 스토어 공식 배지 (2026-11-24): 버튼 자리에 같은 높이로, 배지 그림은 손대지 않는다(배지 지침). 둘레 여백은 배지 높이의 1/4 이상 */
 .store-badge { display: inline-flex; align-self: center; justify-content: center; min-height: 50px; padding: 0; border-radius: 10px; transition: transform 0.25s var(--ease); }
 .store-badge img { display: block; height: 50px; width: auto; }
-.store-badge:hover { transform: translateY(-1px); }
+.store-badge:hover { opacity: 0.92; }
 .store-badge:active { transform: scale(0.97); }
 .store-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .platform .store-badge { margin-top: 8px; }
+.hero-play, .hero-play img { min-height: 54px; height: 54px; }
 .platform-alt { display: inline-flex; justify-content: center; font-size: 13px; font-weight: 600; color: var(--muted); }
 /* 한 줄에 칸 하나면 맞출 옆 칸이 없다 — 빈 줄은 뺀다 */
 @media (max-width: 520px) { span.platform-alt[aria-hidden="true"] { display: none; } }
