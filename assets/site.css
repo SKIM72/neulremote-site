@@ -793,6 +793,9 @@ button.vp-item { cursor: pointer; }
 .mark { width: 44px; height: 44px; }
 .mark-wide { width: 84px; height: auto; }
 .platform h3 { font-size: 19px; margin-top: 4px; }
+/* 할 일 #264: 칸마다 역할 한 줄 — 글자만(꼬리표·아이콘 없이), 조작받을 수 있는 Android만 강조색 */
+.platform .platform-role { margin: -2px 0 0; color: var(--muted); font-size: 14px; font-weight: 700; flex: none; }
+.platform .platform-role.is-host { color: var(--accent); }
 .platform p { color: var(--muted); font-size: 14px; line-height: 1.6; flex: 1; }
 .platform .btn { margin-top: 8px; width: 100%; padding: 0 12px; white-space: normal; text-align: center; line-height: 1.2; }
 .platform-guide { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 600; margin-top: 2px; }
