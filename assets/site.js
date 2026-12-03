@@ -31,6 +31,26 @@
   }
   applyTheme(themeChoice());
 
+  // 밝기를 바꿀 때 단추 자리에서 새 밝기가 원으로 번진다 (D-294). 못 하는 브라우저·움직임 줄이기·밝기가 그대로면 바로 바꾼다
+  function shown(choice) {
+    if (choice === "light" || choice === "dark") return choice;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function swapTheme(choice, from) {
+    if (reduce || !document.startViewTransition || shown(choice) === shown(themeChoice())) { applyTheme(choice); return; }
+    var r = from ? from.getBoundingClientRect() : null;
+    var cx = r ? r.left + r.width / 2 : window.innerWidth - 40;
+    var cy = r ? r.top + r.height / 2 : 34;
+    var far = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+    var moving = document.startViewTransition(function () { applyTheme(choice); });
+    moving.ready.then(function () {
+      root.animate(
+        { clipPath: ["circle(0px at " + cx + "px " + cy + "px)", "circle(" + far + "px at " + cx + "px " + cy + "px)"] },
+        { duration: 620, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  }
+
   document.addEventListener("click", function (e) {
     var link = e.target.closest && e.target.closest(".lang-menu a[data-lang]");
     if (link) {
@@ -38,8 +58,8 @@
     }
     var pick = e.target.closest && e.target.closest("[data-theme-choice]");
     if (pick) {
-      applyTheme(pick.getAttribute("data-theme-choice"));
       var box = pick.closest("details");
+      swapTheme(pick.getAttribute("data-theme-choice"), box);
       if (box) box.removeAttribute("open");
     }
     document.querySelectorAll("details.lang[open]").forEach(function (menu) {
