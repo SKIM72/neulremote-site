@@ -1347,6 +1347,12 @@ h1, h2, h3, .section-head h2, .scene-text h2, .safety-text h2, .plan-amount, .ct
    위에 따로 떠 있었고, 연결됐는지는 왼쪽 폰 화면이 바뀌는 것으로 보인다. 넓은 화면은 두 폰 사이 선 위에 그대로 */
 @media (max-width: 680px) { .demo-link { display: none; } }
 
+/* ---------- 사용 안내의 아이콘: 네모 틀 없이 가는 선 아이콘만 (사용자 2026-12-03, 앱의 안개 테마 아이콘과 같게) ---------- */
+.card-icon { width: auto; height: 40px; border-radius: 0; background: none; place-items: center start; color: var(--accent); }
+.card-icon .ic { width: 36px; height: 36px; }
+.card-icon .mark { width: 34px; height: 34px; }
+.card-icon .mark-wide { width: 70px; height: auto; }
+
 /* ---------- 꾸밈 요소는 끌거나 고르지 않게 (본문 글·가격·묻고 답하기는 복사할 수 있게 둔다) ---------- */
 .top, .cover, .zoom, .flow-n, .platform-mark, .you-badge { -webkit-user-select: none; user-select: none; }
 svg { -webkit-user-drag: none; }
