@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="NeulRemote">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://neulremote.com/ja/guide/business/">
-<meta property="og:image" content="https://neulremote.com/assets/og/og-ja.png?v=89f57997">
+<meta property="og:image" content="https://neulremote.com/assets/og/og-ja.png?v=169d61c7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NeulRemote — 別のスマホからAndroidを遠隔操作している画面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="法人・組織の管理者ガイド — NeulRemote">
 <meta name="twitter:description" content="組織を作る・端末の登録・メンバーの招待・接続ポリシー・接続履歴・異常通知・月次レポート">
-<meta name="twitter:image" content="https://neulremote.com/assets/og/og-ja.png?v=89f57997">
+<meta name="twitter:image" content="https://neulremote.com/assets/og/og-ja.png?v=169d61c7">
 <link rel="alternate" hreflang="en" href="https://neulremote.com/en/guide/business/">
 <link rel="alternate" hreflang="ko" href="https://neulremote.com/ko/guide/business/">
 <link rel="alternate" hreflang="ja" href="https://neulremote.com/ja/guide/business/">
@@ -91,7 +91,7 @@
 <li class="g-step reveal"><div class="g-text">例：保守業者 — 渋谷店・新宿店のグループだけ、表示のみ、接続のたびにスマホで許可、月〜金 09:00–18:00。</div></li>
 <li class="g-step reveal"><div class="g-text">表示のみ・スマホでの許可は端末アプリ 0.9.65 から守られます。それより古いアプリの端末にはそのメンバーは接続できないので、下のように端末一覧からアプリをアップデートしてください。</div></li></ol></section>
 <section class="g-section"><h2 class="reveal">6. 運用 — 端末の状態・アプリのアップデート・接続履歴</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text"><b>デバイス</b> 画面で、オン・オフ、最後の接続、バッテリー、確認が必要なこと（権限がオフなど）を見ます。上のグループを押すと店舗ごとに絞り込めます。</div></li>
-<li class="g-step reveal"><div class="g-text">新しいアプリがある端末には <b>新しいバージョン</b> と表示されます。<b>アップデート（台数）</b> ボタンでまとめて（グループを選べばそのグループだけ）、または端末の詳細の <b>夜間に自動アップデート</b> で、夜2〜5時の接続がないときに自動で入れます。確認画面なしで入れるには端末に Shizuku か root が必要で、ない端末はリモート画面から入れます。</div></li>
+<li class="g-step reveal"><div class="g-text">新しいアプリがある端末には <b>新しいバージョン</b> と表示されます。<b>アップデート（台数）</b> ボタンでまとめて（グループを選べばそのグループだけ）、または端末の詳細の <b>夜間に自動アップデート</b> で、夜2〜5時の接続がないときに自動で入れます。確認画面なしで入れるには端末に上級設定（T2）か root が必要で、ない端末はリモート画面から入れます。</div></li>
 <li class="g-step reveal"><div class="g-text"><b>プロフィール</b> → <b>組織</b> → <b>接続履歴</b> で、誰がいつどの端末に接続したか、接続した時間と失敗を見ます。<b>CSV をダウンロード</b> すると、止められた理由（接続時間外など）・使ったアプリ・ネットワークまで Excel で見られます（最新 5,000 行）。画面の内容は残さず、履歴は90日を過ぎると削除します。</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-5-log-ja.jpg?v=b2cfceec" alt="" loading="lazy"></figure></li></ol></section>
 <section class="g-section"><h2 class="reveal">7. 異常通知・接続理由・月次レポート</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text"><b>プロフィール</b> → <b>組織</b> → <b>端末の異常通知</b> で、組織の端末に問題が起きたときに管理者へ知らせる内容を決めます。組織を作った時点ですべてオンです。</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-biz-6-alerts-ja.jpg?v=cf28ddbd" alt="" loading="lazy"></figure></li>
 <li class="g-step reveal"><div class="g-text"><b>接続切れ</b>: 端末の電源が切れたりネットワークが切れたりして、<b>切れてから</b> 決めた時間（10分・30分・1時間・4時間・1日）を過ぎても戻らないとき。人がリモート待機をオフにした場合は知らせません。<b>バッテリー不足</b>: 15% 以下で充電していないとき。<b>リモート操作ができない</b>: ユーザー補助サービスがオフになったとき、または再起動後にまだロックが解除されていないとき。</div></li>
