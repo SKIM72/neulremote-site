@@ -537,4 +537,22 @@
     var again = pairing.querySelector("[data-again]");
     if (again) again.addEventListener("click", show);
   }
+
+  // 소개 영상 (할 일 #94): 누를 때만 그 자리에 유튜브 재생기를 넣는다 — 그 전에는 유튜브에 아무것도 요청하지 않는다.
+  // 새 탭으로 열려는 누름(Ctrl·⌘·Shift·가운데 단추)은 링크 그대로 유튜브 페이지로
+  document.querySelectorAll("[data-yt]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(link.getAttribute("data-yt")) +
+        "?autoplay=1&rel=0&playsinline=1&hl=" + encodeURIComponent(document.documentElement.lang || "en");
+      frame.title = link.getAttribute("data-yt-title") || "";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
 })();

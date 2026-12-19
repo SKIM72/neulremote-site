@@ -1252,6 +1252,30 @@ h1, h2, h3, .section-head h2, .scene-text h2, .safety-text h2, .plan-amount, .ct
 .home .points h3 { color: var(--online-ink); }
 .home .points p { font-size: 15.5px; }
 
+/* ---------- 소개 영상 (할 일 #94): 연결 시연 바로 뒤, 시연처럼 가운데. 누르기 전에는 미리보기 그림 + 재생 단추만 ---------- */
+.home .video-section { padding-top: 8px; }
+.home .video-section .section-head { text-align: center; margin: 0 auto; }
+.video { position: relative; max-width: 1040px; margin: 44px auto 0; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow-high); }
+.video-poster { position: absolute; inset: 0; display: block; }
+.video-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 자리는 미리보기 그림 속 두 폰 사이 점선 위(세로 68.6%) — 가운데(50%)는 그림의 글자에 겹쳤다. 그림이 늘 밝아 색은 테마와 상관없이 남색 */
+.video-play {
+  position: absolute; left: 50%; top: 68.6%; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%;
+  translate: -50% -50%; background: #2a3e86; color: #fff; box-shadow: 0 12px 30px -8px rgba(16, 24, 40, 0.45);
+  transition: scale 0.2s var(--ease), background-color 0.2s ease;
+}
+/* 삼각형은 눈으로 보면 왼쪽으로 쏠려 보여 조금 오른쪽으로 */
+.video-play svg { width: 40%; height: 40%; margin-left: 7%; }
+.video-poster:hover .video-play { scale: 1.06; background: #22336f; }
+.video-poster:focus-visible { outline-offset: -6px; border-radius: 22px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-note { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+@media (max-width: 680px) {
+  .video { margin-top: 28px; border-radius: 16px; }
+  .video-play { width: 52px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .video-play { transition: none; } }
+
 /* ---------- 시작하기: 순서대로 (조작받을 폰 → 내 계정에 등록 → 가진 기기) ---------- */
 .flow { display: grid; gap: 36px; margin: 44px 0 0; padding: 0; list-style: none; }
 .flow-step { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; }
