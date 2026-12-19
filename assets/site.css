@@ -190,7 +190,9 @@ html, body { overflow-x: clip; }
 :lang(ja) body, body:lang(ja) { font-family: var(--font-ja); letter-spacing: 0; }
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 /* 일본어: 구절 단위로 줄을 바꾼다 (지원하는 브라우저만, 아니면 보통 줄바꿈) */
-:lang(ja) { word-break: auto-phrase; }
+:lang(ja) { word-break: auto-phrase; line-break: strict; }
+/* 가나·한자와 로마자·숫자 사이를 조금 벌린다 (되는 브라우저만) */
+html:lang(ja) { text-autospace: normal; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 img { max-width: 100%; display: block; }
@@ -935,6 +937,8 @@ html:not(.js) .dl-toggle { display: none; }
 @media (max-width: 560px) {
   .sec-flow { padding: 22px 18px; }
   .sf-node { flex: 0 1 auto; max-width: 5.2em; padding: 7px 8px; font-size: 12.5px; word-break: keep-all; }
+  /* 일본어는 띄어쓰기가 없어 한 줄로 칸 밖까지 넘쳤다: 줄은 build.mjs가 넣은 <wbr>에서만 나눈다 */
+  :lang(ja) .sf-node { max-width: 7em; overflow-wrap: anywhere; }
   .sf-node.sf-srv { max-width: none; }
   .sf-link { min-width: 22px; }
   .sf-link span { font-size: 11px; padding: 0 4px; }
@@ -1125,7 +1129,7 @@ html:not(.js) .dl-toggle { display: none; }
 @font-face { font-family: "Neul Gowun Dodum"; src: url("fonts/neul/gowun-dodum-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --font: "Neul Gowun Dodum", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-ja: "Neul Gowun Dodum", "Pretendard JP Variable", "Pretendard JP", -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-ja: "Neul Zen Maru Gothic", "Pretendard JP Variable", "Pretendard JP", -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
   --shadow: 0 1px 2px rgba(27, 42, 87, 0.04), 0 3px 12px rgba(27, 42, 87, 0.08);
   --moon: #f8efcf;
   --on-moon: #1b2a57;
