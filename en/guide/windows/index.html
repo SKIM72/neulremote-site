@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="NeulRemote">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://neulremote.com/en/guide/windows/">
-<meta property="og:image" content="https://neulremote.com/assets/og/og-en.png?v=9d0a93a6">
+<meta property="og:image" content="https://neulremote.com/assets/og/og-en.png?v=ddeb4a3a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NeulRemote — controlling an Android phone from another phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Control from a Windows PC — NeulRemote">
 <meta name="twitter:description" content="Install the PC app and connect">
-<meta name="twitter:image" content="https://neulremote.com/assets/og/og-en.png?v=9d0a93a6">
+<meta name="twitter:image" content="https://neulremote.com/assets/og/og-en.png?v=ddeb4a3a">
 <link rel="alternate" hreflang="en" href="https://neulremote.com/en/guide/windows/">
 <link rel="alternate" hreflang="ko" href="https://neulremote.com/ko/guide/windows/">
 <link rel="alternate" hreflang="ja" href="https://neulremote.com/ja/guide/windows/">
@@ -31,7 +31,7 @@
 <link rel="icon" href="../../../assets/favicon.png?v=9e01cd37">
 <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png?v=b1d46bf1">
 <link rel="stylesheet" href="../../../assets/fonts/kr/fonts.css?v=d077108d">
-<link rel="stylesheet" href="../../../assets/site.css?v=072debd5">
+<link rel="stylesheet" href="../../../assets/site.css?v=b60b5fe6">
 <script>var d=document.documentElement;d.classList.add("js");try{var m=localStorage.getItem("neulremote.site.theme");if(m==="light"||m==="dark")d.setAttribute("data-theme",m)}catch(e){}</script>
 <script src="../../../assets/site.js?v=8dc25842" defer></script>
 </head>
@@ -70,16 +70,16 @@
 <li class="g-step reveal"><div class="g-text">On an ARM laptop (Snapdragon and others), download the <a href="https://app.neulremote.com/app/desktop/NeulRemote-Setup-arm64.exe" rel="noopener">ARM installer</a> instead.</div></li>
 <li class="g-step reveal"><div class="g-text">The directly downloaded installer isn't code-signed, so you may see warnings. If your browser says the file isn't commonly downloaded, choose <b>Keep</b>. If Windows shows <b>Windows protected your PC</b>, click <b>More info → Run anyway</b>.</div></li>
 <li class="g-step reveal"><div class="g-text">When a new version is out, the app downloads it and asks whether to restart now. If you're in a remote session, choose <b>Later</b> — it updates when you close the app. You can see the current state in <b>Settings → About → Update</b> and press <b>Check for updates</b> to look right away.</div></li></ol></section>
-<section class="g-section"><h2 class="reveal">2. Connect</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">Set up the phone as in <a href="../prepare/">Prepare the phone</a>. Sign in to the app to see the phones on your account; phones waiting on the same Wi‑Fi show up too. Pick one and connect.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-win-devices-en.jpg?v=68cf8888" alt="" loading="lazy"></figure></li>
+<section class="g-section"><h2 class="reveal">2. Connect</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">Set up the phone as in <a href="../prepare/">Prepare the phone</a>. Sign in to the app to see the phones on your account; phones waiting on the same Wi‑Fi show up too. Pick one and connect.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-win-devices-en.jpg?v=f79477a9" alt="" loading="lazy"></figure></li>
 <li class="g-step reveal"><div class="g-text">With a Google account, click the <b>Google</b> button: your default browser shows the Google account picker. Choose your account and you are back in the app.</div></li>
-<li class="g-step reveal"><div class="g-text">Each phone opens in its own window (one window on Free, several on Pro), sized to the phone's shape. Drag files onto a phone window to send them to the phone (Pro).</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-win-phone-en.jpg?v=38f8bff5" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text">Each phone opens in its own window (one window on Free, several on Pro), sized to the phone's shape. Drag files onto a phone window to send them to the phone (Pro).</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-win-phone-en.jpg?v=175bf928" alt="" loading="lazy"></figure></li>
 <li class="g-step reveal"><div class="g-text">Device groups, battery, phone app updates, unlocking and phone notifications work as in the <a href="../browser/">PC browser guide</a>.</div></li></ol></section>
 <section class="g-section"><h2 class="reveal">USB</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">Turn on USB debugging on the phone and plug it in — the app finds it. If adb (Android SDK Platform-Tools) is on the PC, the app uses it; otherwise it connects directly.</div></li>
 <li class="g-step reveal"><div class="g-text">If the NeulRemote app is on the phone, typing uses the <b>NeulRemote Keyboard</b>, which enters exactly what your PC input method composes. Without the app it uses physical keyboard emulation; switch modes from the toolbar keyboard menu.</div></li>
 <li class="g-step reveal"><div class="g-text">Some phones need a USB driver (for example Samsung USB Driver for Galaxy, Google USB Driver for Pixel).</div></li>
 <li class="g-step reveal"><div class="g-text">Recognition can vary with the phone model and cable. If it doesn't work, use Wi‑Fi or the internet (account) connection and <a href="mailto:support@neulremote.com">let us know</a>.</div></li></ol></section>
 <section class="g-section"><h2 class="reveal">Wireless debugging (no cable)</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">Phones on Android 11 or later can connect like USB without a cable. You don't need adb on the PC.</div></li>
-<li class="g-step reveal"><div class="g-text">Put the phone and the PC on the same Wi‑Fi and turn on <b>Developer options → Wireless debugging</b> on the phone. In the app, open <b>USB · Wireless debugging → Wireless connection</b> and scan the QR code with <b>Pair device with QR code</b> on the phone, or enter the phone's 6-digit code in the <b>Pairing code</b> tab.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-win-wireless-en.jpg?v=06c563d4" alt="" loading="lazy"></figure></li>
+<li class="g-step reveal"><div class="g-text">Put the phone and the PC on the same Wi‑Fi and turn on <b>Developer options → Wireless debugging</b> on the phone. In the app, open <b>USB · Wireless debugging → Wireless connection</b> and scan the QR code with <b>Pair device with QR code</b> on the phone, or enter the phone's 6-digit code in the <b>Pairing code</b> tab.</div><figure class="g-shot g-wide"><img src="../../../assets/guide/web/pc-win-wireless-en.jpg?v=ec0f758e" alt="" loading="lazy"></figure></li>
 <li class="g-step reveal"><div class="g-text">Once paired, just press <b>Connect</b> in the list next time. Don't leave wireless debugging on on public Wi‑Fi.</div></li></ol></section>
 <section class="g-section"><h2 class="reveal">Phone storage in File Explorer</h2><ol class="g-steps"><li class="g-step reveal"><div class="g-text">Phones connected over USB or wireless debugging appear as folders under <b>NeulRemote</b> in the File Explorer sidebar. Opening a folder fetches the list from the phone's internal storage; photos and videos download when you open them or copy them to the PC (like OneDrive).</div></li>
 <li class="g-step reveal"><div class="g-text">Downloaded files still open after you unplug the phone. Right-click <b>Free up space</b> to reclaim PC space, or <b>Always keep on this device</b> to download in advance.</div></li>
@@ -114,7 +114,7 @@
       <a href="../../../en/delete-account/">Delete account</a>
     </nav>
   </div>
-  <div class="wrap foot-note"><dl class="biz"><div><dt>Business name</dt><dd>늘컴퍼니</dd></div><div><dt>Representative</dt><dd>김사랑</dd></div><div><dt>Business registration no.</dt><dd>855-61-00717</dd></div><div><dt>Mail-order business no.</dt><dd>제2026-전남광양-0284호</dd></div><div><dt>Address</dt><dd>전남광주통합특별시 광양시 다압면 용무정길 3-10, A동</dd></div><div><dt>Phone</dt><dd>010-4952-2991</dd></div><div><dt>Email</dt><dd>support@neulremote.com</dd></div></dl><p>© 2026 NeulRemote</p><p>Android, Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, iPad and macOS are trademarks of Apple Inc., and App Store is a service mark of Apple Inc. Windows is a trademark of Microsoft. Icons: Solar by 480 Design (CC BY 4.0) · Font: Gowun Dodum · Pretendard (SIL OFL 1.1)</p></div>
+  <div class="wrap foot-note"><dl class="biz"><div><dt>Business name</dt><dd>늘컴퍼니</dd></div><div><dt>Representative</dt><dd>김사랑</dd></div><div><dt>Business registration no.</dt><dd>855-61-00717</dd></div><div><dt>Mail-order business no.</dt><dd>제2026-전남광양-0284호</dd></div><div><dt>Address</dt><dd>전남광주통합특별시 광양시 다압면 용무정길 3-10, A동</dd></div><div><dt>Phone</dt><dd>010-4952-2991</dd></div><div><dt>Email</dt><dd>support@neulremote.com</dd></div></dl><p>© 2026 NeulRemote</p><p>Android, Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, iPad and macOS are trademarks of Apple Inc., and App Store is a service mark of Apple Inc. Windows is a trademark of Microsoft. Icons: Solar by 480 Design (CC BY 4.0) · Font: Pretendard (SIL OFL 1.1)</p></div>
 </footer>
 </body>
 </html>

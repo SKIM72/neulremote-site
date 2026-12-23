@@ -1125,11 +1125,10 @@ html:not(.js) .dl-toggle { display: none; }
 
 /* ========== 새 모습 (D-294, 할 일 #266·시안 9판): 앱의 안개 테마와 같은 색·글씨체, 새벽·밤하늘 첫 화면 ==========
    위의 예전 규칙을 지우지 않고 여기서 덮는다 (첫 페이지에서 뺀 구역 — 숫자·세 단계·여섯 자리 체험 — 의 규칙은 되살릴 때를 위해 그대로) */
-@font-face { font-family: "Neul Gowun Dodum"; src: url("fonts/neul/gowun-dodum.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Neul Gowun Dodum"; src: url("fonts/neul/gowun-dodum-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* 글씨체 (D-329, 할 일 #599): 앱의 기본 글씨체가 고운돋움에서 Pretendard로 바뀌어 여기서 고운돋움으로 덮던 것을 뺐다 —
+   한국어·영어는 맨 위 --font 그대로 (Pretendard). 일본어는 앱처럼 Noto Sans JP (fonts/ja/ja.css의 두 조각, Zen Maru Gothic 대신) */
 :root {
-  --font: "Neul Gowun Dodum", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-ja: "Neul Zen Maru Gothic", "Pretendard JP Variable", "Pretendard JP", -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-ja: "Neul Noto Sans JP", "Pretendard JP Variable", "Pretendard JP", -apple-system, BlinkMacSystemFont, system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
   --shadow: 0 1px 2px rgba(27, 42, 87, 0.04), 0 3px 12px rgba(27, 42, 87, 0.08);
   --moon: #f8efcf;
   --on-moon: #1b2a57;
@@ -1174,10 +1173,8 @@ html:not(.js) .dl-toggle { display: none; }
   --hero-fade: linear-gradient(to bottom, rgba(15, 24, 56, 0) calc(100% - 420px), rgba(15, 24, 56, 0.08) calc(100% - 350px), rgba(15, 24, 56, 0.24) calc(100% - 280px), rgba(15, 24, 56, 0.48) calc(100% - 210px), rgba(15, 24, 56, 0.74) calc(100% - 140px), rgba(15, 24, 56, 0.92) calc(100% - 70px), var(--bg) 100%);
   --panel-night: linear-gradient(to top right, #16224c 0%, #24367a 60%, #3d52a0 100%);
 }
-/* 고운돋움은 글자 사이를 좁히면 답답하다 */
-body { letter-spacing: 0; }
-h1, h2, h3, .section-head h2, .scene-text h2, .safety-text h2, .plan-amount, .cta-text h2, .brand { letter-spacing: -0.01em; }
-.btn { letter-spacing: 0; font-weight: 700; }
+/* 글자 사이는 위의 Pretendard 값 그대로 (고운돋움일 때 넓혀 두었던 것을 뺐다, D-329) */
+.btn { font-weight: 700; }
 .btn-moon { background: var(--moon); color: var(--on-moon); box-shadow: 0 6px 18px rgba(8, 14, 40, 0.3); }
 .btn-moon:hover { background: color-mix(in srgb, var(--moon) 88%, #ffffff); }
 .only-light { display: var(--show-light); }
