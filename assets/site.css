@@ -107,18 +107,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1838;
-    --bg-soft: #121c42;
-    --surface: #18244f;
-    --surface-2: #25336e;
-    --border: #25336e;
+    --bg: #070b1a;
+    --bg-soft: #0c1330;
+    --surface: #18234c;
+    --surface-2: #22306a;
+    --border: #2a3a76;
     --ink: #eef2ff;
-    --muted: #a3b0d6;
+    --muted: #a9b6db;
     --accent: #a9bbe6;
     --on-accent: #16224c;
     --accent-hover: color-mix(in srgb, var(--accent) 84%, var(--on-accent));
-    --accent-soft: #25336e;
-    --on-accent-soft: #dfe6fb;
+    --accent-soft: #2a3a7c;
+    --on-accent-soft: #dce5ff;
     --ok: #5fd3b3;
   --err-soft: #3a1d20;
   --on-err-soft: #ffb4b0;
@@ -128,7 +128,7 @@
     --glow-2: rgba(170, 140, 255, 0.09);
     --hero-glow-1: rgba(120, 160, 255, 0.2);
     --hero-glow-2: rgba(170, 140, 255, 0.14);
-    --glass: rgba(15, 24, 56, 0.78);
+    --glass: rgba(7, 11, 26, 0.78);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     --shadow-high: 0 2px 6px rgba(0, 0, 0, 0.35), 0 28px 56px rgba(0, 0, 0, 0.5);
     --device: #05070a;
@@ -141,25 +141,25 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1838;
-  --bg-soft: #121c42;
-  --surface: #18244f;
-  --surface-2: #25336e;
-  --border: #25336e;
+  --bg: #070b1a;
+  --bg-soft: #0c1330;
+  --surface: #18234c;
+  --surface-2: #22306a;
+  --border: #2a3a76;
   --ink: #eef2ff;
-  --muted: #a3b0d6;
+  --muted: #a9b6db;
   --accent: #a9bbe6;
   --on-accent: #16224c;
   /* 어두운 화면: 단추가 옅은 파랑이라 밝은 글자색과 섞으면 거의 그대로 — 단추 글자색(진한 남색)을 섞어 진하게 (Gemini 교차 검증 #227) */
   --accent-hover: color-mix(in srgb, var(--accent) 84%, var(--on-accent));
-  --accent-soft: #25336e;
-  --on-accent-soft: #dfe6fb;
+  --accent-soft: #2a3a7c;
+  --on-accent-soft: #dce5ff;
   --ok: #5fd3b3;
   --glow-1: rgba(173, 200, 255, 0.12);
   --glow-2: rgba(170, 140, 255, 0.09);
   --hero-glow-1: rgba(120, 160, 255, 0.2);
   --hero-glow-2: rgba(170, 140, 255, 0.14);
-  --glass: rgba(15, 24, 56, 0.78);
+  --glass: rgba(7, 11, 26, 0.78);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-high: 0 2px 6px rgba(0, 0, 0, 0.35), 0 28px 56px rgba(0, 0, 0, 0.5);
   --device: #05070a;
@@ -480,8 +480,9 @@ html:not(.js) .vd-remote, html:not(.js) .vp-page:not(.vp-home), html:not(.js) .v
 .vd-rows { border-radius: 5.5cqi; background: var(--vd-card); }
 .vd-row { display: flex; align-items: center; gap: 3.4cqi; padding: 4.4cqi 4cqi; }
 .vd-row + .vd-row { border-top: 1px solid var(--vd-line); }
-.vd-row-ic { flex: none; width: 7.5cqi; height: 7.5cqi; color: var(--screen-accent); }
-.vd-row-ic svg, .vd-key svg, .vp-app-ic svg, .vp-item-ic svg, .vp-back svg, .vp-search svg { display: block; width: 100%; height: 100%; }
+.vd-kind { flex: none; width: 10.5cqi; height: 10.5cqi; }
+.vd-row.is-off .vd-kind { opacity: 0.5; }
+.vd-key svg, .vp-app-ic svg, .vp-item-ic svg, .vp-back svg, .vp-search svg { display: block; width: 100%; height: 100%; }
 .vd-row-t { flex: 1; min-width: 0; display: grid; gap: 0.4cqi; }
 .vd-row-t b { font-size: 4.5cqi; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vd-row-t span { font-size: 3.3cqi; color: var(--screen-ok); }
@@ -490,9 +491,6 @@ html:not(.js) .vd-remote, html:not(.js) .vp-page:not(.vp-home), html:not(.js) .v
   font: inherit; font-size: 4cqi; font-weight: 700; cursor: pointer; transition: transform 0.15s var(--ease);
 }
 .vd-connect:active, .vd-connect.is-pressed { transform: scale(0.94); }
-.vd-row.is-off { opacity: 0.45; }
-.vd-row.is-off .vd-row-ic { color: var(--screen-muted); }
-.vd-row.is-off .vd-row-t span { color: var(--screen-muted); }
 /* 원격 화면: 검은 바탕 가운데 가상 Android, 아래 조작 막대 (뒤로·홈·연결 해제는 실제로 동작) */
 .vd-view { display: grid; justify-items: center; background: var(--mask); }
 .vd-view .vp { width: 87.5%; }
@@ -1160,7 +1158,7 @@ html:not(.js) .dl-toggle { display: none; }
     --show-dark: block;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
     --hero-base: linear-gradient(to top right, #080d22 0%, #131d44 58%, #24367a 100%);
-    --hero-fade: linear-gradient(to bottom, rgba(15, 24, 56, 0) calc(100% - 420px), rgba(15, 24, 56, 0.08) calc(100% - 350px), rgba(15, 24, 56, 0.24) calc(100% - 280px), rgba(15, 24, 56, 0.48) calc(100% - 210px), rgba(15, 24, 56, 0.74) calc(100% - 140px), rgba(15, 24, 56, 0.92) calc(100% - 70px), var(--bg) 100%);
+    --hero-fade: linear-gradient(to bottom, rgba(7, 11, 26, 0) calc(100% - 420px), rgba(7, 11, 26, 0.08) calc(100% - 350px), rgba(7, 11, 26, 0.24) calc(100% - 280px), rgba(7, 11, 26, 0.48) calc(100% - 210px), rgba(7, 11, 26, 0.74) calc(100% - 140px), rgba(7, 11, 26, 0.92) calc(100% - 70px), var(--bg) 100%);
     --panel-night: linear-gradient(to top right, #16224c 0%, #24367a 60%, #3d52a0 100%);
   }
 }
@@ -1170,7 +1168,7 @@ html:not(.js) .dl-toggle { display: none; }
   --show-dark: block;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   --hero-base: linear-gradient(to top right, #080d22 0%, #131d44 58%, #24367a 100%);
-  --hero-fade: linear-gradient(to bottom, rgba(15, 24, 56, 0) calc(100% - 420px), rgba(15, 24, 56, 0.08) calc(100% - 350px), rgba(15, 24, 56, 0.24) calc(100% - 280px), rgba(15, 24, 56, 0.48) calc(100% - 210px), rgba(15, 24, 56, 0.74) calc(100% - 140px), rgba(15, 24, 56, 0.92) calc(100% - 70px), var(--bg) 100%);
+  --hero-fade: linear-gradient(to bottom, rgba(7, 11, 26, 0) calc(100% - 420px), rgba(7, 11, 26, 0.08) calc(100% - 350px), rgba(7, 11, 26, 0.24) calc(100% - 280px), rgba(7, 11, 26, 0.48) calc(100% - 210px), rgba(7, 11, 26, 0.74) calc(100% - 140px), rgba(7, 11, 26, 0.92) calc(100% - 70px), var(--bg) 100%);
   --panel-night: linear-gradient(to top right, #16224c 0%, #24367a 60%, #3d52a0 100%);
 }
 /* 글자 사이는 위의 Pretendard 값 그대로 (고운돋움일 때 넓혀 두었던 것을 뺐다, D-329) */
@@ -1351,15 +1349,14 @@ html:not(.js) .dl-toggle { display: none; }
 .vd-sec::before { content: ""; width: 2.2cqi; height: 2.2cqi; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1.2cqi color-mix(in srgb, currentColor 18%, transparent); }
 .vd-app .vd-sec.is-on { color: var(--vd-online); }
 .vd-list .vd-rows { background: #fff; box-shadow: 0 0.6cqi 2.6cqi rgba(27, 42, 87, 0.09); }
-.vd-list .vd-row-ic { color: var(--vd-navy); }
 .vd-list .vd-row-t b { font-weight: 700; }
 .vd-list .vd-row-t span { color: var(--vd-muted); }
-.vd-row-t i { font-style: normal; color: var(--vd-online); }
+/* 둘째 줄: 연결 길(인터넷) 그림 + 배터리 */
+.vd-row-t .vd-meta { display: flex; align-items: center; gap: 1.8cqi; font-variant-numeric: tabular-nums; }
+.vd-net { flex: none; width: 4.4cqi; height: 4.4cqi; }
+.vd-batt { flex: none; width: 7cqi; height: 3.4cqi; margin-left: 0.6cqi; overflow: visible; }
+.vd-batt-shell { fill: none; stroke: currentColor; stroke-opacity: 0.55; stroke-linecap: round; }
 .vd-list .vd-connect { background: var(--vd-navy); color: #fff; box-shadow: 0 0.6cqi 1.8cqi rgba(27, 42, 87, 0.22); }
-.vd-list .vd-row.is-off { opacity: 1; }
-.vd-list .vd-row.is-off .vd-row-ic, .vd-list .vd-row.is-off .vd-row-t b { color: #9aa5c2; }
-.vd-list .vd-row.is-off .vd-row-t span { color: #9aa5c2; }
-.vd-list .vd-row.is-off .vd-connect { background: #e4e9f3; color: #9aa5c2; box-shadow: none; }
 /* 아래에 떠 있는 탭 막대: 고른 탭은 남색 알약 */
 .vd-app .vd-tabs {
   position: absolute; left: 5cqi; right: 5cqi; bottom: 5cqi; display: grid; grid-template-columns: 1fr 1fr; padding: 1.4cqi; border-radius: 999px;

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs>
+<linearGradient id="tablet-off-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3E9F6"/><stop offset=".45" stop-color="#8492B4"/><stop offset="1" stop-color="#C3CDE2"/></linearGradient>
+<linearGradient id="tablet-off-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C5D8A"/><stop offset="1" stop-color="#1F2B4E"/></linearGradient>
+<linearGradient id="tablet-off-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4687"/><stop offset="1" stop-color="#122250"/></linearGradient>
+<linearGradient id="tablet-off-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3270"/><stop offset="1" stop-color="#0B1738"/></linearGradient>
+<linearGradient id="tablet-off-mist" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E78BC" stop-opacity=".35"/><stop offset="1" stop-color="#8FA6DE" stop-opacity=".8"/></linearGradient>
+<linearGradient id="tablet-off-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9AE62"/><stop offset=".5" stop-color="#F0D08F"/><stop offset="1" stop-color="#FBE6B4"/></linearGradient>
+<linearGradient id="tablet-off-ash" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7FA8"/><stop offset="1" stop-color="#93A1C4"/></linearGradient>
+<clipPath id="tablet-off-clip"><rect x="25" y="53" width="206" height="150" rx="12"/></clipPath></defs>
+<rect x="8" y="36" width="240" height="184" rx="26" fill="url(#tablet-off-rim)" /><rect x="13" y="41" width="230" height="174" rx="21" fill="url(#tablet-off-body)" /><rect x="18" y="46" width="220" height="164" rx="17" fill="#060A18" />
+<g clip-path="url(#tablet-off-clip)"><rect x="25" y="53" width="206" height="150" rx="0" fill="url(#tablet-off-screen)" /><path d="M25.0 164.0 C95.0 140.0 132.1 179.0 231.0 107.0 L231.0 257.0 C140.4 257.0 95.0 260.0 25.0 336.5 Z" fill="url(#tablet-off-deep)"/><path d="M25.0 135.5 C95.0 111.5 132.1 150.5 231.0 78.5 L231.0 98.8 C140.4 163.6 95.0 140.7 25.0 158.8 Z" fill="url(#tablet-off-mist)"/><path d="M25.0 161.0 C95.0 137.0 132.1 176.0 231.0 104.0 L231.0 126.5 C140.4 190.3 95.0 167.8 25.0 186.9 Z" fill="url(#tablet-off-ash)"/>
+<path d="M152.72 53 L231 53 L231 107 L115.64 107 Z" fill="#fff" opacity=".07"/></g><circle cx="16.5" cy="128" r="0" fill="none"/></svg>

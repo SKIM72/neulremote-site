@@ -22,7 +22,7 @@
     // 브라우저 위 막대 색도 맞춘다
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       var light = /light/.test(m.getAttribute("media") || "");
-      m.setAttribute("content", choice === "light" || (choice === "system" && light) ? "#F7F8FC" : choice === "dark" || !light ? "#0F141C" : "#F7F8FC");
+      m.setAttribute("content", choice === "light" || (choice === "system" && light) ? "#F7F8FC" : choice === "dark" || !light ? "#070B1A" : "#F7F8FC");
     });
     document.querySelectorAll("[data-theme-choice]").forEach(function (b) {
       if (b.getAttribute("data-theme-choice") === choice) b.setAttribute("aria-current", "true");
