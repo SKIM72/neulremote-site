@@ -1193,6 +1193,9 @@ html:not(.js) .dl-toggle { display: none; }
 .cover-lead { max-width: 30em; margin-top: 22px; font-size: 19px; line-height: 1.6; color: rgba(255, 255, 255, 0.86); }
 .cover-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 34px; }
 .cover-link { color: #fff; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; }
+/* 아이폰·아이패드로 열면 첫 단추가 App Store (할 일 #821). 표시는 머리의 짧은 스크립트가 그리기 전에 붙이고, 없으면 Google Play */
+:root:not([data-ios]) .only-ios, :root[data-ios] .not-ios { display: none; }
+.cover-link.only-ios { text-wrap: balance; }
 /* 앱의 "● 온라인"처럼: 초록 점과 초록 글씨 */
 .cover-note { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; }
 .cover-note::before {

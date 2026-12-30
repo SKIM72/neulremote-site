@@ -6,6 +6,11 @@
     if (current) localStorage.setItem("neulremote.site.lang", current);
   } catch (e) {}
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 맨 아래 연도: 해가 바뀌면 "2026–올해" (사이트를 다시 올리지 않아도 따라간다. 스크립트가 없으면 첫해 그대로)
+  var year = new Date().getFullYear();
+  document.querySelectorAll("[data-year]").forEach(function (y) {
+    if (year > 2026) y.textContent = "2026–" + year;
+  });
   // 테마: 시스템 설정 따르기(기본)·라이트·다크 (앱 설정과 같게). 머리의 짧은 스크립트가 그리기 전에 적용한다
   var root = document.documentElement;
   function themeChoice() {
